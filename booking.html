@@ -56,10 +56,10 @@
 <body>
 <nav>
   <a class="nav-logo" href="index.html">
-    <div class="nav-logo-mark">W</div>
+    <img class="nav-logo-img" src="images.asset/logo.png" alt="Weight Wise SA logo" width="40" height="40">
     <div class="nav-logo-text">
       <strong>Weight Wise SA</strong>
-      <small>Weight Loss Care · Ballito</small>
+      <small>Health <em>beyond</em> the scale · Ballito</small>
     </div>
   </a>
 
@@ -101,7 +101,7 @@
         <div style="font-size:1.75rem;flex-shrink:0;">📋</div>
         <div>
           <div style="font-size:13.5px;font-weight:700;color:var(--charcoal);">Complete your Health Questionnaire before your visit</div>
-          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Takes 5 minutes · Helps Dr Phiri personalise your care from day one · Private &amp; confidential</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Takes 5 minutes · Helps us personalise your care from day one · Private &amp; confidential</div>
         </div>
       </div>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSdE4LwHMtT0Q1A9ZmP1G1PPhGhRT8KzXJ5v40d07uanrvkQPQ/viewform" target="_blank" rel="noopener"
@@ -136,17 +136,13 @@
                 <div class="atype-name">Virtual</div>
                 <div class="atype-sub">Nationwide</div>
               </div>
-              <div class="atype" onclick="selectAtype(this,'Weight Loss')">
-                <div class="atype-name">Weight Loss</div>
-                <div class="atype-sub">Programme</div>
-              </div>
             </div>
           </div>
         </div>
 
         <div class="bstep">
           <div class="bstep-num">2</div>
-          <div style="flex:1"><h4>Choose a Date</h4><p>Weekdays only · Saturdays 09:00 - 13:00</p>
+          <div style="flex:1"><h4>Choose a Date</h4><p>Weekdays 08:00 - 17:00 · Saturdays 09:00 - 13:00</p>
             <div style="margin-top:.85rem;">
               <div class="cal-hdr"><button class="cal-nav" onclick="changeMonth(-1)" aria-label="Previous month">‹</button><h4 id="cal-title">March 2026</h4><button class="cal-nav" onclick="changeMonth(1)" aria-label="Next month">›</button></div>
               <div class="cal-grid" id="cal-grid"></div>
@@ -158,29 +154,14 @@
           <div class="bstep-num">3</div>
           <div style="flex:1"><h4>Choose a Time</h4><p>Greyed out = unavailable</p>
             <div class="tslots" style="margin-top:.85rem;">
-              <div class="tslot"      onclick="pickTime(this,'08:00')">08:00</div>
-              <div class="tslot"      onclick="pickTime(this,'08:30')">08:30</div>
-              <div class="tslot unav">09:00</div>
-              <div class="tslot"      onclick="pickTime(this,'09:30')">09:30</div>
-              <div class="tslot unav">10:00</div>
-              <div class="tslot"      onclick="pickTime(this,'10:30')">10:30</div>
-              <div class="tslot"      onclick="pickTime(this,'11:00')">11:00</div>
-              <div class="tslot unav">11:30</div>
-              <div class="tslot"      onclick="pickTime(this,'13:00')">13:00</div>
-              <div class="tslot"      onclick="pickTime(this,'13:30')">13:30</div>
-              <div class="tslot"      onclick="pickTime(this,'14:00')">14:00</div>
-              <div class="tslot unav">14:30</div>
-              <div class="tslot"      onclick="pickTime(this,'15:00')">15:00</div>
-              <div class="tslot"      onclick="pickTime(this,'15:30')">15:30</div>
-              <div class="tslot"      onclick="pickTime(this,'16:00')">16:00</div>
-              <div class="tslot unav">16:30</div>
+              <div style="grid-column:1/-1;font-size:13px;color:var(--muted);">Please choose a date above to see the available times.</div>
             </div>
           </div>
         </div>
 
         <div class="bstep">
           <div class="bstep-num">4</div>
-          <div style="flex:1"><h4>Your Details</h4><p>We'll send a confirmation to your email.</p>
+          <div style="flex:1"><h4>Your Details</h4><p>We'll send a confirmation message.</p>
             <div style="margin-top:.9rem;">
               <div class="fr" style="margin-bottom:.75rem;">
                 <div class="fg fg-lt"><label for="b-fname">First Name</label><input type="text" id="b-fname" placeholder="First name"></div>
@@ -191,7 +172,7 @@
                 <div class="fg fg-lt"><label for="b-phone">Phone</label><input type="tel" id="b-phone" placeholder="0XX XXX XXXX"></div>
               </div>
               <div class="fg fg-lt" style="margin-bottom:.75rem;"><label for="b-reason">Reason for Visit</label><select id="b-reason"><option value="">Select reason</option><option>Weight Loss Consultation</option><option>General Check-Up</option><option>Follow-Up</option><option>GLP-1 Program</option><option>Blood Test Review</option><option>Sick Note</option><option>Other</option></select></div>
-              <div class="fg fg-lt"><label for="b-notes">Notes (optional)</label><textarea id="b-notes" style="background:var(--paper);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--charcoal);font-size:13px;font-family:var(--body);width:100%;outline:none;resize:vertical;min-height:70px;" placeholder="Any information Dr Phiri should know..."></textarea></div>
+              <div class="fg fg-lt"><label for="b-notes">Notes (optional)</label><textarea id="b-notes" style="background:var(--paper);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;color:var(--charcoal);font-size:13px;font-family:var(--body);width:100%;outline:none;resize:vertical;min-height:70px;" placeholder="Any information we should know..."></textarea></div>
             </div>
           </div>
         </div>
@@ -203,40 +184,49 @@
         <h3>Choose Your Programme &amp; Pay</h3>
         <p>Select your plan and complete payment securely below.</p>
         <div class="plan-pills">
-          <div class="plan-pill sel" onclick="inbookPickPlan(this,'Foundation','2500',6)"><div class="pp-name">Foundation</div><div class="pp-price">R2,500.00</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
-          <div class="plan-pill" onclick="inbookPickPlan(this,'Premium','5000',6)"><div class="pp-name">Premium</div><div class="pp-price">R5,000.00</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
-          <div class="plan-pill" onclick="inbookPickPlan(this,'Executive','10000',6)"><div class="pp-name">Executive</div><div class="pp-price">R10,000.00</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
-          <div class="plan-pill" onclick="inbookPickPlan(this,'Consultation','500',1)"><div class="pp-name">Consultation</div><div class="pp-price">R500.00</div><div style="font-size:10px;color:var(--muted);">Once-off</div></div>
+          <div class="plan-pill sel" onclick="inbookPickPlan(this,'Foundation','2500',6)"><div class="pp-name">Foundation</div><div class="pp-price">R2,500</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
+          <div class="plan-pill" onclick="inbookPickPlan(this,'Premium','5000',6)"><div class="pp-name">Premium</div><div class="pp-price">R5,000</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
+          <div class="plan-pill" onclick="inbookPickPlan(this,'Executive','10000',6)"><div class="pp-name">Executive</div><div class="pp-price">R10,000</div><div style="font-size:10px;color:var(--muted);">per month</div></div>
+          <div class="plan-pill" onclick="inbookPickPlan(this,'Consultation','950',1)"><div class="pp-name">Consultation</div><div class="pp-price">R950</div><div style="font-size:10px;color:var(--muted);">Once-off</div></div>
         </div>
         <div class="inc-box"><div class="inc-box-title">Included - <span id="ib-plan-name">Foundation Plan</span></div><ul id="ib-inc-list" style="padding:0;margin:0;"></ul></div>
 
         <div class="ptabs" style="margin-top:1.25rem;">
-          <div class="ptab sel" onclick="ibPickMethod(this,'eft')"><div class="ptib-icon">🏦</div><div class="ptib-name">EFT</div></div>
-          <div class="ptab" onclick="ibPickMethod(this,'paylater')"><div class="ptib-icon">🕐</div><div class="ptib-name">Pay Later</div></div>
+          <div class="ptab sel" onclick="ibPickMethod(this,'eft')"><div class="ptib-icon"></div><div class="ptib-name">EFT</div></div>
+          <div class="ptab" onclick="ibPickMethod(this,'paylater')"><div class="ptib-icon"></div><div class="ptib-name">Pay Later</div></div>
         </div>
 
-        <!-- EFT (shown by default) -->
-        <div id="ib-eft-sec">
-          <p style="font-size:13px;color:var(--muted);margin-bottom:.9rem;line-height:1.7;">Use the details below. Reference: <strong style="color:var(--charcoal);">Your Name + Plan</strong></p>
-          <div class="eft-box">
-            <div class="er"><span>Bank</span><span>Investec</span></div>
-            <div class="er"><span>Account Name</span><span>Dr M Phiri Medical Practice</span></div>
-            <div class="er"><span>Account Number</span><span>10013861430</span></div>
-            <div class="er"><span>Account Type</span><span>Cheque account</span></div>
-            <div class="er"><span>Branch Code</span><span>580105</span></div>
-            <div class="er"><span>Reference</span><span>YourName + Plan</span></div>
-          </div>
+       <!-- EFT (shown by default) -->
+       <div id="ib-eft-sec">
+         <p style="font-size:13px;color:var(--muted);margin-bottom:.9rem;line-height:1.7;">Use the details below. Reference: <strong style="color:var(--charcoal);">Your Name + Plan</strong></p>
+         <button type="button" class="eft-toggle" onclick="toggleEft(this)" aria-expanded="false" aria-controls="eft-body">
+           <span class="eft-toggle-label">Show banking details</span>
+           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+             <path d="M2 5L7 10L12 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+           </svg>
+         </button>
+
+         <div class="eft-body" id="eft-body">
+           <div class="eft-box">
+             <div class="er"><span>Bank</span><span>Investec</span></div>
+             <div class="er"><span>Account Name</span><span>Weight Wise SA</span></div>
+             <div class="er"><span>Account Number</span><span>10013861430</span></div>
+             <div class="er"><span>Account Type</span><span>Cheque account</span></div>
+             <div class="er"><span>Branch Code</span><span>580105</span></div>
+             <div class="er"><span>Reference</span><span>YourName + Plan</span></div>
+           </div>
+         </div>
           <button class="pay-submit" style="margin-top:.9rem;" onclick="doBookingAndPay('eft')">Confirm Booking &amp; Email EFT Details</button>
-        </div>
+       </div>
 
         <!-- Pay Later -->
         <div id="ib-pl-sec" style="display:none;">
           <div style="background:linear-gradient(135deg,rgba(27,67,50,.06),rgba(64,145,108,.08));border:1.5px solid rgba(27,67,50,.18);border-radius:16px;padding:1.5rem 1.6rem;margin-bottom:1rem;">
             <div style="display:flex;align-items:flex-start;gap:.85rem;">
-              <div style="font-size:1.8rem;flex-shrink:0;">🕐</div>
+              <div style="font-size:1.8rem;flex-shrink:0;"></div>
               <div>
                 <div style="font-size:14px;font-weight:700;color:var(--charcoal);margin-bottom:.35rem;">Pay After Your Consultation</div>
-                <p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin:0;">Book your appointment now and pay at the end of your consultation via card, EFT, or cash. Dr Phiri will be notified that payment is due on the day.</p>
+                <p style="font-size:12.5px;color:var(--muted);line-height:1.75;margin:0;">Book your appointment now and pay at the end of your consultation via card, EFT, or cash. We will be notified that payment is due on the day.</p>
               </div>
             </div>
           </div>
@@ -266,16 +256,15 @@
       <div class="side-box">
         <h4>What happens next</h4>
         <ul class="side-list">
-          <li><span class="dot">1</span><span>We email you a confirmation.</span></li>
-          <li><span class="dot">2</span><span>Complete your health questionnaire.</span></li>
-          <li><span class="dot">3</span><span>Meet Dr Phiri and the team.</span></li>
+          <li><span class="dot">1</span><span>We contact you for confirmation.</span></li>
+          <li><span class="dot">2</span><span>Meet the team.</span></li>
         </ul>
       </div>
 
       <div class="side-box">
         <ul class="side-list">
           <li><span class="dot">✓</span><span>Secure &amp; confidential</span></li>
-          <li><span class="dot">✓</span><span>Receipt emailed on payment</span></li>
+          <li><span class="dot">✓</span><span>Confirmation from our team</span></li>
           <li><span class="dot">✓</span><span>Free cancellation up to 24 hours before</span></li>
         </ul>
       </div>
@@ -288,13 +277,12 @@
       <div style="margin-top:.85rem;background:var(--forest);border-radius:14px;padding:1.1rem;text-align:center;">
         <div style="font-size:10.5px;color:var(--mint);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:.65rem;">Follow Us</div>
         <div style="display:flex;justify-content:center;gap:8px;">
-          <a href="https://instagram.com/drphiri_gp?igsh=MWN3Mm5mbnNwc2dncw%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="f-soc" aria-label="Instagram">📸</a>
-          <a href="https://facebook.com/share/17Q68f3D3c/?mibextid=wwXlfr" target="_blank" rel="noopener" class="f-soc" aria-label="Facebook">👥</a>
-          <a href="https://tiktok.com/@drphiri_?_r=1&_t=ZS-95zulQxkQez" target="_blank" rel="noopener" class="f-soc" aria-label="TikTok">🎵</a>
-          <a href="https://wa.me/27659893363" target="_blank" rel="noopener" class="f-soc" aria-label="WhatsApp">💬</a>
-        </div>
-      </div>
-    </div>
+          <a class="f-soc" href="https://www.instagram.com/weightwisesa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/white" alt="Instagram" width="18" height="18"></a>
+          <a class="f-soc" href="https://www.facebook.com/weightwisesa" target="_blank" rel="noopener" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/white" alt="Facebook" width="18" height="18"></a>
+          <a class="f-soc" href="https://wa.me/27659893363" target="_blank" aria-label="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/white" alt="WhatsApp" width="18" height="18"></a>
+          <a href="https://www.tiktok.com/@weightwisesa" target="_blank" rel="noopener" class="f-soc" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.61 2.55-4.73 1.43-1.12 3.27-1.57 5.05-1.28v4.03c-.88-.01-1.76.21-2.53.65-.77.44-1.37 1.11-1.7 1.93-.33.82-.38 1.73-.14 2.58s.75 1.6 1.46 2.13c1.42 1.09 3.34 1.31 4.99.59s2.81-2.23 2.96-4c0-.02 0-.04-.01-.06V6h-.01c-1 .02-2 .01-3 .01v6h-.01c-.02-3 .01-6 .01-9z"></path></svg>
+         </a>
   </div>
 
   <!-- Success Overlay -->
@@ -302,17 +290,20 @@
     <div id="suc-inner">
       <div id="suc-icon">✅</div>
       <div id="suc-title">Booking Confirmed!</div>
-      <div id="suc-sub">Dr Phiri's team will be in touch soon.</div>
+      <div id="suc-sub">The team will be in touch soon.</div>
       <button id="suc-close" onclick="closeSuccess()">Back to Home</button>
     </div>
   </div>
 
   <footer>
-    <div class="f-logo">Weight Wise SA · <span>Founded by Dr M Phiri</span></div>
-    <div class="f-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="review.html">Reviews</a><a href="contact.html">Contact</a></div>
-    <div class="f-social"><a class="f-soc" href="https://instagram.com/drphiri_gp?igsh=MWN3Mm5mbnNwc2dncw%3D%3D&utm_source=qr" target="_blank" rel="noopener">📸</a><a class="f-soc" href="https://wa.me/27659893363" target="_blank" rel="noopener">💬</a></div>
-    <p>© 2026 Weight Wise SA · Ballito, KZN</p>
-  </footer>
+  <div class="f-logo">Weight Wise SA · <span> Health <em>beyond</em> the scale</span></div>
+  <div class="f-links"><a href="index.html">Homepage</a><a href="services.html">Services</a><a href="booking.html">Programmes &amp; Booking</a></div>
+  <div class="f-social">
+    <a class="f-soc" href="https://www.instagram.com/weightwisesa/" target="_blank" rel="noopener" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/white" alt="Instagram" width="18" height="18"></a>
+    <a class="f-soc" href="https://www.facebook.com/weightwisesa" target="_blank" rel="noopener" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/white" alt="Facebook" width="18" height="18"></a>
+    <a class="f-soc" href="https://wa.me/27659893363" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/white" alt="WhatsApp" width="18" height="18"></a>
+  </div>
+</footer>
 </div><!-- /page-booking -->
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>

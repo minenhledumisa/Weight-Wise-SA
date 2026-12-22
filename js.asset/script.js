@@ -1,30 +1,37 @@
+/* ═══════════════════════════════════════════════
+   SETTINGS
+   Paste the "Web app URL" from Google Apps Script here (it ends with /exec).
+   While it says PASTE_..., the booking page works as before without the calendar link.
+═══════════════════════════════════════════════ */
+const CAL_API = "https://script.google.com/macros/s/AKfycbxwFfFfYFF71T7ubc_cVJFlkv7cLBHR53UV3QTqyBDxBIpKc519gOFvjnboFZXbzjX5Xw/exec";
+
 const PLANS = [
   {
-    name: "Foundation", price: "2,500.00", raw: 2500.00, duration: "6-12 p/month", featured: false,
-    features: ["Full blood panel", "Lifestyle and medical assessment", "Nutrition guidance", "Monthly Follow up", "Weight loss medication"],
+    name: "Foundation", price: "2,500", raw: 2500, duration: "6-12 p/month", featured: false,
+    features: ["Full blood panel", "Lifestyle and medical assessment", "Nutrition guidance", "Monthly follow up", "Weight loss medication"],
     suitability: "Built for clients who want structure, medical guidance, and steady accountability. Who it is suitable for: Best for teachers, nurses, receptionists, administrators, retail managers, shift workers, and early-career professionals who want expert direction without a premium-level spend."
   },
   {
-    name: "Premium", price: "5000.00", raw: 5000.00, duration: "6-12 p/month", featured: true, badge: "Most Popular",
-    features: ["Full Blood Panel","Medical Assessment", "Monthly follow ups & accountability check-ins", "Personalised meal plan", "Behavioral support", "Monthly Supplement allocation", "Full GLP-1 Program"],
+    name: "Premium", price: "5,000", raw: 5000, duration: "6-12 p/month", featured: true, badge: "Most Popular",
+    features: ["Full blood panel","Medical assessment", "Monthly follow ups & accountability check-ins", "Personalised meal plan", "Behavioral support", "Monthly supplement allocation", "Full GLP-1 program"],
     suitability: "More personalised support with stronger structure. Built for clients who want a tailored plan, better accountability, and easier day-to-day execution. Who is it suitable for: Best for managers, business owners, office professionals, sales representatives, consultants, and busy parents who need more support and customisation."
   },
   {
-    name: "Executive", price: "10,000.00", raw: 10000.00, duration: "6-12 p/month", featured: false,
+    name: "Executive", price: "10,000", raw: 10000, duration: "6-12 p/month", featured: false,
      features: ["Personalised meal plan", "Medical assessment", "Full blood panel", "GLP-1 program", "Monthly supplement allocation", "Training plan & guidance", "Genetic testing"],
     suitability: "Premium high-touch metabolic care. Built for clients who want the highest level of doctor-led support, convenience, and precision. Who it is suitable for: Best for executives, entrepreneurs, doctors, directors, and other high-performance professionals who want a premium service around a demanding schedule."
   }
 ];
 
 const PF = {
-  Foundation: ["Full blood panel", "Lifestyle and medical assessment", "Nutrition guidance", "Monthly Follow up", "Weight loss medication"],
-  Premium: ['Full Blood Panel','Medical Assessment', "Monthly follow ups & accountability check-ins", "Personalised meal plan", "Behavioral support", "Monthly Supplement allocation", "Full GLP-1 Program"],
+  Foundation: ["Full blood panel", "Lifestyle and medical assessment", "Nutrition guidance", "Monthly follow up", "Weight loss medication"],
+  Premium: ['Full blood panel','Medical assessment', "Monthly follow ups & accountability check-ins", "Personalised meal plan", "Behavioral support", "Monthly supplement allocation", "Full GLP-1 program"],
   Executive: ['Personalised meal plan', 'Medical assessment', 'Full blood panel ', 'GLP-1 program', "Monthly supplement allocation", 'Training plan & guidance', 'Genetic testing'],
   Consultation: ['30-minute consultation','Medical assessment','Prescription if required','Referral if needed'],
   Important: ['Medication is prescribed only when clinically appropriate after assessment','Programmes are designed to support sustainable progress, not quick fixes','Results vary between individuals depending on medical factors, adherence, lifestyle, and response to treatment.','Supplements and treatment recommendations are tailored to the individual package and clinical need']
 };
 
-let curPlan = { name: 'Foundation', amount: '2500.00', months: "6-12 p/month" };
+let curPlan = { name: 'Foundation', amount: '2500', months: "6-12 p/month" };
 let calM = new Date().getMonth();
 let calY = new Date().getFullYear();
 
@@ -79,10 +86,22 @@ function toggleSuitability(btn) {
   }
 }
 
+/* ─── Payment Button TOGGLE ─── */
+function toggleEft(btn) {
+  const body  = document.getElementById('eft-body');
+  const label = btn.querySelector('.eft-toggle-label');
+  const open  = btn.getAttribute('aria-expanded') === 'true';
+
+  body.style.maxHeight = open ? '0' : body.scrollHeight + 'px';
+  btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+  label.textContent = open ? 'Show banking details' : 'Hide banking details';
+}
+
 /* ─── RENDER TESTIMONIALS ─── */
 function renderTests(id, n) {
   const el = document.getElementById(id);
   if (!el) return;
+  if (typeof TESTS === 'undefined') return;   // no testimonials list defined: leave the section as it is
   const list = n ? TESTS.slice(0, n) : TESTS;
   el.innerHTML = list.map(t => `
     <div class="tcard">
@@ -190,7 +209,7 @@ async function handleContact() {
       message:    fullBody,
       reply_to:   email
     });
-    alert('Message sent! Dr Phiri will be in touch within 24 hours.');
+    alert('Message sent! we will be in touch within 24 hours.');
   } catch(e) {
     alert('Failed to send. Please try again.');
     console.error(e);
@@ -205,8 +224,8 @@ function inbookPickPlan(el, name, amt, months) {
 }
 
 function inbookUpdatePlan(name, amt, months) {
-  const raw = parseInt(amt);
-  const fmt = raw.toLocaleString();
+  const raw = parseInt(String(amt).replace(/[^\d]/g, ''), 10) || 0;
+  const fmt = raw.toLocaleString('en-US');
   curPlan = { name, amount: String(raw), months };
   const sp = document.getElementById('sum-plan');       if (sp) sp.textContent = name + ' Plan';
   const st = document.getElementById('sum-total-amt');  if (st) st.textContent = 'R' + fmt;
@@ -219,11 +238,9 @@ function inbookUpdatePlan(name, amt, months) {
 function ibPickMethod(el, m) {
   el.closest('.ptabs').querySelectorAll('.ptab').forEach(t => t.classList.remove('sel'));
   el.classList.add('sel');
-  document.getElementById('ib-card-sec').style.display    = m === 'card'     ? 'block' : 'none';
-  document.getElementById('ib-eft-sec').style.display     = m === 'eft'      ? 'block' : 'none';
-  document.getElementById('ib-ss-sec').style.display      = m === 'snapscan' ? 'block' : 'none';
-  const pl = document.getElementById('ib-pl-sec');
-  if (pl) pl.style.display = m === 'paylater' ? 'block' : 'none';
+  const show = (id, on) => { const n = document.getElementById(id); if (n) n.style.display = on ? 'block' : 'none'; };
+  show('ib-eft-sec',  m === 'eft');
+  show('ib-pl-sec',   m === 'paylater');
 }
 
 function ibFmtCard(inp) {
@@ -245,7 +262,7 @@ function ibFmtExp(inp) {
 /* ─── AVAILABILITY ─── */
 const DAY_NAMES = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const WEEKDAY_SLOTS = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','16:30'];
-const SATURDAY_SLOTS = ['08:00','08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30'];
+const SATURDAY_SLOTS = ['09:00','09:30','10:00','10:30','11:00','11:30','12:00','12:30'];
 const DEFAULT_AVAIL = {
   Monday:{on:true,slots:WEEKDAY_SLOTS}, Tuesday:{on:true,slots:WEEKDAY_SLOTS},
   Wednesday:{on:true,slots:WEEKDAY_SLOTS}, Thursday:{on:true,slots:WEEKDAY_SLOTS},
@@ -260,14 +277,53 @@ function getBookings() { try { const s=localStorage.getItem('drp_bookings'); ret
 function isoKey(y,m,d) { return y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'); }
 let selectedDateKey = null;
 
+/* ─── GOOGLE CALENDAR SYNC: read the doctor's busy times ─── */
+const calBusy  = {};   // e.g. { '2026-03-05': ['08:00','08:30'] }
+const calTried = {};   // months we have already asked Google about
+
+function calConfigured() { return CAL_API.indexOf('https://') === 0; }
+function calMonthKey(y, m) { return y + '-' + String(m + 1).padStart(2, '0'); }
+
+async function calLoadMonth(y, m) {
+  if (!calConfigured()) return;
+  const from = isoKey(y, m, 1);
+  const to   = isoKey(y, m, new Date(y, m + 1, 0).getDate());
+  try {
+    const res  = await fetch(CAL_API + '?action=busy&from=' + from + '&to=' + to);
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Calendar error');
+    const prefix = calMonthKey(y, m);
+    Object.keys(calBusy).forEach(k => { if (k.indexOf(prefix) === 0) delete calBusy[k]; });
+    Object.assign(calBusy, data.busy || {});
+  } catch (e) {
+    // If the calendar can't be reached the page still works; the server re-checks when booking.
+    console.warn('Calendar sync unavailable:', e);
+  }
+}
+
+/* Free slots for a day = opening hours minus calendar minus past times */
 function getAvailableSlots(dateKey) {
   const dt      = new Date(dateKey+'T00:00:00');
   const dayName = DAY_NAMES[dt.getDay()];
   const avail   = getAvail();
   if (getBlocked().includes(dateKey)) return [];
   if (!avail[dayName]||!avail[dayName].on) return [];
-  const booked = getBookings().filter(b=>b.date===dateKey).map(b=>b.time);
-  return avail[dayName].slots.filter(s=>!booked.includes(s));
+
+  const taken = (calBusy[dateKey] || []).concat(
+    getBookings().filter(b => b.date === dateKey).map(b => b.time)
+  );
+  let slots = avail[dayName].slots.filter(s => !taken.includes(s));
+
+  // Hide times that have passed today, and keep 1 hour notice
+  const now = new Date();
+  if (dateKey === isoKey(now.getFullYear(), now.getMonth(), now.getDate())) {
+    const cutoff = now.getHours() * 60 + now.getMinutes() + 60;
+    slots = slots.filter(s => {
+      const p = s.split(':');
+      return parseInt(p[0], 10) * 60 + parseInt(p[1], 10) >= cutoff;
+    });
+  }
+  return slots;
 }
 
 /* ─── CALENDAR RENDER ─── */
@@ -285,22 +341,33 @@ function renderCal() {
     const dt     = new Date(calY,calM,d);
     const isT    = dt.toDateString()===today.toDateString();
     const isPast = dt<today&&!isT;
-    const isSun  = dt.getDay()===0;
     const key    = isoKey(calY,calM,d);
-    const avail  = getAvail();
-    const dayNm  = DAY_NAMES[dt.getDay()];
-    const hasAv  = !isPast&&!isSun&&!getBlocked().includes(key)&&avail[dayNm]&&avail[dayNm].on&&avail[dayNm].slots.length>0;
-    const dis    = isPast||isSun||!hasAv;
-    let cls = 'cal-d'+(isT?' tod':'')+(dis?' dis':'')+(hasAv?' avail':'');
-    html += '<div class="'+cls+'"'+(dis?'':' onclick="pickDate(this,'+d+')"')+'>'+d+'</div>';
+    const hasAv  = !isPast && getAvailableSlots(key).length > 0;
+    const cls    = 'cal-d'+(isT?' tod':'')+(hasAv?' avail':' dis');
+    html += '<div class="'+cls+'" data-key="'+key+'"'+(hasAv?' onclick="pickDate(this,'+d+')"':'')+'>'+d+'</div>';
   }
   cg.innerHTML = html;
+
+  // Keep the chosen date highlighted when the grid redraws
+  if (selectedDateKey) {
+    const chosen = cg.querySelector('[data-key="'+selectedDateKey+'"]');
+    if (chosen && !chosen.classList.contains('dis')) chosen.classList.add('sel');
+  }
+
   if (!document.getElementById('cal-legend')) {
     const leg = document.createElement('div');
     leg.id = 'cal-legend';
     leg.style.cssText = 'display:flex;gap:1rem;margin-top:.65rem;font-size:11px;color:var(--muted);flex-wrap:wrap;';
     leg.innerHTML = '<span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:var(--forest);display:inline-block;"></span>Available</span><span style="display:flex;align-items:center;gap:5px;"><span style="width:10px;height:10px;border-radius:50%;background:#d1d5db;display:inline-block;"></span>Unavailable</span>';
     cg.parentElement.appendChild(leg);
+  }
+
+  // First time we show this month, fetch the doctor's calendar and redraw
+  const k = calMonthKey(calY, calM);
+  if (calConfigured() && !calTried[k]) {
+    calTried[k] = true;
+    cg.style.opacity = '.5';
+    calLoadMonth(calY, calM).then(() => { cg.style.opacity = ''; renderCal(); });
   }
 }
 
@@ -322,24 +389,38 @@ function pickDate(el,d) {
   renderTimeSlots(selectedDateKey);
 }
 
-function renderTimeSlots(dateKey) {
+/* ─── TIME SLOTS ─── */
+function drawTimeSlots(dateKey) {
   const wrap = document.querySelector('.tslots');
   if (!wrap) return;
-  const avail     = getAvail();
-  const dt        = new Date(dateKey+'T00:00:00');
-  const dayName   = DAY_NAMES[dt.getDay()];
-  const allSlots  = (avail[dayName]&&avail[dayName].slots) ? avail[dayName].slots : [];
+  const avail    = getAvail();
+  const dayName  = DAY_NAMES[new Date(dateKey+'T00:00:00').getDay()];
+  const allSlots = (avail[dayName]&&avail[dayName].slots) ? avail[dayName].slots : [];
   if (!allSlots.length) return;
-  const booked    = getBookings().filter(b=>b.date===dateKey).map(b=>b.time);
-  const available = getAvailableSlots(dateKey);
-  wrap.innerHTML  = allSlots.map(s => {
-    if (booked.includes(s))    return '<div class="tslot unav">'+s+' 🔒</div>';
-    if (available.includes(s)) return '<div class="tslot" onclick="pickTime(this,\''+s+'\')">'+s+'</div>';
-    return '<div class="tslot unav">'+s+'</div>';
-  }).join('');
+
+  const free = getAvailableSlots(dateKey);
+  wrap.innerHTML = allSlots.map(s =>
+    free.includes(s)
+      ? '<div class="tslot" onclick="pickTime(this,\''+s+'\')">'+s+'</div>'
+      : '<div class="tslot unav">'+s+'</div>'
+  ).join('') + (free.length ? '' :
+    '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:.5rem;">No times left on this day. Please choose another date.</div>');
+
+  // If the time the patient had picked has just been taken, clear it
+  const st = document.getElementById('sum-time');
+  if (st && st.textContent !== 'Select a time' && !free.includes(st.textContent)) st.textContent = 'Select a time';
 }
 
-/* ─── GOOGLE CALENDAR LINK ─── */
+function renderTimeSlots(dateKey) {
+  drawTimeSlots(dateKey);                         // show straight away
+  if (!calConfigured()) return;
+  const p = dateKey.split('-');
+  calLoadMonth(parseInt(p[0],10), parseInt(p[1],10)-1).then(() => {
+    if (selectedDateKey === dateKey) drawTimeSlots(dateKey);   // then refresh with the latest calendar
+  });
+}
+
+/* ─── GOOGLE CALENDAR LINK (backup link in the practice email) ─── */
 function buildGCalLink(dateStr, timeStr, fullName, apptType, reason, phone, email, plan, payStatus) {
   const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11,
     January:0,February:1,March:2,April:3,June:5,July:6,August:7,September:8,October:9,November:10,December:11};
@@ -355,6 +436,28 @@ function buildGCalLink(dateStr, timeStr, fullName, apptType, reason, phone, emai
     +'&location='+encodeURIComponent('Suite 13, Room 2, Odyssey Medical Centre, 1 Simbithi Dr, Ballito');
 }
 
+/* ─── GOOGLE CALENDAR SYNC: add the booking to the doctor's calendar ─── */
+async function calCreateEvent(payload) {
+  try {
+    const res = await fetch(CAL_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // keeps the request simple for the browser
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  } catch (e) {
+    console.error('Calendar booking failed:', e);
+    return { ok: false, error: 'network' };
+  }
+}
+
+function setBookingBusy(on) {
+  document.querySelectorAll('.pay-submit, .book-confirm-btn').forEach(b => {
+    if (on) { b.dataset.label = b.textContent; b.textContent = 'Booking…'; b.disabled = true; }
+    else    { if (b.dataset.label) b.textContent = b.dataset.label; b.disabled = false; }
+  });
+}
+
 /* ─── BOOKING ─── */
 async function doBookingAndPay(method) {
   const fnEl    = document.getElementById('b-fname');
@@ -362,6 +465,7 @@ async function doBookingAndPay(method) {
   const emailEl = document.getElementById('b-email');
   const phoneEl = document.getElementById('b-phone');
   const reasonEl= document.getElementById('b-reason');
+  const notesEl = document.getElementById('b-notes');
   const sd      = document.getElementById('sum-date');
   const st      = document.getElementById('sum-time');
   const typeEl  = document.getElementById('sum-type');
@@ -374,32 +478,62 @@ async function doBookingAndPay(method) {
   const lname    = lnEl     ? lnEl.value.trim()    : '';
   const email    = emailEl  ? emailEl.value.trim() : '';
   const phone    = phoneEl  ? phoneEl.value.trim() : '';
-  const reason   = reasonEl ? reasonEl.value       : 'Not selected';
+  const reason   = (reasonEl && reasonEl.value) ? reasonEl.value : 'Not selected';
+  const notes    = notesEl  ? notesEl.value.trim() : '';
   const fullName = (fname+' '+lname).trim();
   const apptType = typeEl   ? typeEl.textContent   : 'In-Person';
-  const amtFmt   = parseInt(curPlan.amount).toLocaleString();
+  const amtFmt   = parseInt(curPlan.amount, 10).toLocaleString('en-US');
 
   const payLabels = {
-    card:     '✅ PAID: Card',
-    eft:      '⚠️ PAYMENT PENDING: EFT (not yet received)',
-    snapscan: '⚠️ PAYMENT PENDING: SnapScan',
-    paylater: '📋 PAY ON THE DAY: Patient pays after consultation'
+    eft:      'PAYMENT PENDING: EFT (not yet received)',
+    paylater: 'PAY ON THE DAY: Patient pays after consultation'
   };
   const payStatus  = payLabels[method]||'Unknown';
-  const isPaid     = method==='card';
   const isPayLater = method==='paylater';
 
+  setBookingBusy(true);
+
+  /* 1) Add it to Dr Phiri's calendar (the server double-checks the slot is still free) */
+  let calResult = { ok: false, error: 'not_configured' };
+  if (calConfigured()) {
+    calResult = await calCreateEvent({
+      action: 'book', date: selectedDateKey, time: st.textContent,
+      name: fullName, email: email, phone: phone, reason: reason, notes: notes,
+      type: apptType, plan: curPlan.name+' Plan: R'+amtFmt, payStatus: payStatus
+    });
+
+    const refused = { taken: 1, too_soon: 1, invalid: 1 };
+    if (!calResult.ok && refused[calResult.error]) {
+      setBookingBusy(false);
+      alert(calResult.error === 'taken'
+        ? 'Sorry, that time was just booked by someone else. Please choose another time.'
+        : 'Sorry, that time is no longer available. Please choose another time.');
+      await calLoadMonth(parseInt(selectedDateKey.slice(0,4),10), parseInt(selectedDateKey.slice(5,7),10)-1);
+      st.textContent = 'Select a time';
+      drawTimeSlots(selectedDateKey);
+      renderCal();
+      return;
+    }
+    if (calResult.ok) (calBusy[selectedDateKey] = calBusy[selectedDateKey] || []).push(st.textContent);
+  }
+
+  const calNote = calResult.ok
+    ? 'CALENDAR: Added to the practice calendar automatically.'
+    : 'CALENDAR: NOT added automatically. Please add it manually using the link below.';
+
+  /* 2) Email the practice */
   const gcalLink = buildGCalLink(sd.textContent, st.textContent, fullName, apptType, reason,
     phone||'Not provided', email||'Not provided', curPlan.name+' Plan: R'+amtFmt, payStatus);
 
-  const prefix = isPaid ? '✅ New Paid Booking' : isPayLater ? '📋 New Booking: Pay on Day' : '⚠️ New Booking: Payment Pending';
+  const prefix = isPayLater ? '📋 New Booking: Pay on Day' : '⚠️ New Booking: Payment Pending';
   const emailSubject = prefix+' | '+fullName+' | '+sd.textContent+' at '+st.textContent;
 
   const body =
     '═══════════════════════════════════════\n'+
     '  NEW APPOINTMENT  DR M PHIRI\n'+
     '═══════════════════════════════════════\n\n'+
-    '📅 ADD TO GOOGLE CALENDAR:\n'+gcalLink+'\n\n'+
+    calNote+'\n'+
+    '📅 ADD TO GOOGLE CALENDAR (backup link):\n'+gcalLink+'\n\n'+
     'PAYMENT STATUS: '+payStatus+'\n\n'+
     '─── PATIENT DETAILS ────────────────────\n'+
     '  Name  : '+fullName+'\n'+
@@ -409,12 +543,14 @@ async function doBookingAndPay(method) {
     '  Type   : '+apptType+'\n'+
     '  Date   : '+sd.textContent+'\n'+
     '  Time   : '+st.textContent+'\n'+
-    '  Reason : '+reason+'\n\n'+
+    '  Reason : '+reason+'\n'+
+    '  Notes  : '+(notes||'None')+'\n\n'+
     '─── PLAN & PAYMENT ─────────────────────\n'+
     '  Plan   : '+curPlan.name+' Plan\n'+
     '  Amount : R'+amtFmt+'\n\n'+
-    (isPayLater ? '⚠️ REMINDER: '+fullName+' will pay R'+amtFmt+' after the consultation on '+sd.textContent+'.\n' :
-     !isPaid    ? '⚠️ ACTION REQUIRED: Verify payment before the appointment.\n' : '')+
+    (isPayLater
+      ? '⚠️ REMINDER: '+fullName+' will pay R'+amtFmt+' after the consultation on '+sd.textContent+'.\n'
+      : '⚠️ ACTION REQUIRED: Verify payment before the appointment.\n')+
     '\n═══════════════════════════════════════';
 
   try {
@@ -430,21 +566,20 @@ async function doBookingAndPay(method) {
     console.error('EmailJS failed:', e);
   }
 
+  setBookingBusy(false);
   window._lastGCalLink = gcalLink;
 
   if (isPayLater)
     showSuccess('Booking Confirmed!\nDate: '+sd.textContent+' at '+st.textContent+' · '+curPlan.name+' Plan. Payment of R'+amtFmt+' is due after your consultation. See you then, '+fname+'!');
-  else if (method==='eft')
-    showSuccess('Booking Confirmed!\nDate: '+sd.textContent+' at '+st.textContent+' · '+curPlan.name+' Plan (R'+amtFmt+'). Please EFT using reference: '+fullName+'. Banking details are on the booking page.');
   else
-    showSuccess('Booking Confirmed!\nDate: '+sd.textContent+' at '+st.textContent+' · '+curPlan.name+' Plan (R'+amtFmt+'). See you then, '+fname+'!');
+    showSuccess('Booking Confirmed!\nDate: '+sd.textContent+' at '+st.textContent+' · '+curPlan.name+' Plan (R'+amtFmt+'). Please EFT using reference: '+fullName+'. Banking details are on the booking page.');
 }
 
 /* ─── SUCCESS ─── */
 function showSuccess(msg) {
   const parts = msg.split('\n');
   document.getElementById('suc-title').textContent = parts[0];
-  document.getElementById('suc-sub').textContent   = parts.slice(1).join(' ') || "Dr Phiri's team will be in touch soon.";
+  document.getElementById('suc-sub').textContent   = parts.slice(1).join(' ') || "The team will be in touch soon.";
   const gcalLink = window._lastGCalLink;
   const sucOv    = document.getElementById('suc-ov');
   let gcalEl     = document.getElementById('suc-gcal-btn');
@@ -456,7 +591,7 @@ function showSuccess(msg) {
   }
   if (gcalEl) {
     gcalEl.innerHTML = gcalLink
-      ? '<a href="'+gcalLink+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;background:#1a73e8;color:#fff;padding:.75rem 1.4rem;border-radius:11px;font-size:13.5px;font-weight:700;text-decoration:none;">📅 Add to Google Calendar</a><div style="font-size:11px;color:#888;margin-top:.5rem;">Dr Phiri has also been notified by email.</div>'
+      ? '<a href="'+gcalLink+'" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:9px;background:#1a73e8;color:#fff;padding:.75rem 1.4rem;border-radius:11px;font-size:13.5px;font-weight:700;text-decoration:none;">📅 Add to Google Calendar</a><div style="font-size:11px;color:#888;margin-top:.5rem;">The team has also been notified by email.</div>'
       : '';
   }
   document.getElementById('suc-ov').classList.add('show');
@@ -480,11 +615,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Auto-select plan when arriving from "Select Plan" button
   (function applyStoredPlan() {
-    const stored = localStorage.getItem('selectedPlan');
-    if (!stored) {
-      inbookUpdatePlan('Foundation', '1500', '3-6 months');
-      return;
+    const DEFAULT_PLAN = PLANS[0]; // Foundation
+
+    function useDefault() {
+      inbookUpdatePlan(DEFAULT_PLAN.name, String(DEFAULT_PLAN.raw), DEFAULT_PLAN.duration);
     }
+
+    const stored = localStorage.getItem('selectedPlan');
+    if (!stored) { useDefault(); return; }
+
     try {
       const { name, amt, pmth } = JSON.parse(stored);
       document.querySelectorAll('.plan-pills .plan-pill').forEach(el => {
@@ -493,97 +632,8 @@ document.addEventListener('DOMContentLoaded', function () {
       });
       inbookUpdatePlan(name, String(amt), pmth);
       localStorage.removeItem('selectedPlan');
-    } catch(e) {
-      inbookUpdatePlan('Foundation', '1500', '3-6 months');
+    } catch (e) {
+      useDefault();
     }
   })();
-
-  
-
-  
-  /* ===== Google reviews (review.html only) ===== */
-
- (function () {
-  var grid = document.getElementById("all-testimonials");
-  var writeLink = document.getElementById("g-write");
-  if (!grid || !writeLink) return; // not on the reviews page
-
-  // 1) Your Google Place ID (starts with ChIJ)
-  var PLACE_ID = "YOUR_GOOGLE_PLACE_ID";
-  // 2) Your Cloudflare Worker URL
-  var REVIEWS_ENDPOINT = "https://YOUR-WORKER.workers.dev";
-
-  writeLink.href = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(PLACE_ID);
-
-  function stars(n) {
-    var full = Math.round(n);
-    return "★★★★★".slice(0, full) + "☆☆☆☆☆".slice(0, 5 - full);
-  }
-
-  function el(tag, cls, text) {
-    var e = document.createElement(tag);
-    if (cls) e.className = cls;
-    if (text) e.textContent = text;
-    return e;
-  }
-
-  function render(data) {
-    var reviews = (data.reviews || []).filter(function (r) { return r.text && r.text.text; });
-    if (!reviews.length) return; // keep existing testimonials as fallback
-
-    grid.innerHTML = "";
-    reviews.forEach(function (r) {
-      var a = r.authorAttribution || {};
-      var card = el("article", "g-card");
-      var head = el("div", "g-card-head");
-
-      if (a.photoUri) {
-        var img = el("img", "g-avatar");
-        img.src = a.photoUri;
-        img.alt = "";
-        img.referrerPolicy = "no-referrer";
-        img.loading = "lazy";
-        head.appendChild(img);
-      } else {
-        head.appendChild(el("div", "g-avatar"));
-      }
-
-      var who = el("div");
-      var name = el(a.uri ? "a" : "div", "g-name", a.displayName || "Google user");
-      if (a.uri) { name.href = a.uri; name.target = "_blank"; name.rel = "noopener"; }
-      who.appendChild(name);
-      who.appendChild(el("div", "g-time", r.relativePublishTimeDescription || ""));
-      head.appendChild(who);
-
-      card.appendChild(head);
-      card.appendChild(el("div", "g-stars", stars(r.rating || 5)));
-      card.appendChild(el("p", "g-text", r.text.text));
-      card.appendChild(el("div", "g-source", "Posted on Google"));
-      grid.appendChild(card);
-    });
-
-    if (data.rating) {
-      document.getElementById("g-rating").textContent = data.rating.toFixed(1);
-      document.getElementById("g-rating-stars").textContent = stars(data.rating);
-      document.getElementById("g-count").textContent = (data.userRatingCount || reviews.length) + " Google reviews";
-      document.getElementById("g-score").hidden = false;
-    }
-    if (data.googleMapsUri) {
-      var all = document.getElementById("g-all");
-      all.href = data.googleMapsUri;
-      all.hidden = false;
-    }
-  }
-
-  // Wait for the page to finish so Google reviews replace any placeholder testimonials
-  window.addEventListener("load", function () {
-    if (PLACE_ID.indexOf("YOUR_") === 0 || REVIEWS_ENDPOINT.indexOf("YOUR-") !== -1) return;
-    fetch(REVIEWS_ENDPOINT + "?placeId=" + encodeURIComponent(PLACE_ID))
-      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
-      .then(render)
-      .catch(function (err) { console.warn("Google reviews unavailable:", err); });
-  });
-})();
-
-
 });
