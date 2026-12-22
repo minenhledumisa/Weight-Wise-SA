@@ -1342,3 +1342,87 @@ footer p{font-size:11px;color:rgba(255,255,255,.25);}
     padding: 1rem !important;
   }
 }
+
+/* =========================================
+   ABOUT PAGE — MOBILE HERO FIX
+========================================= */
+
+@media (max-width: 780px) {
+
+  /* Main two-column hero */
+  #page-about > section:first-of-type > div:first-child {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    padding-top: var(--nav-h) !important;
+    overflow: visible !important;
+  }
+
+  /* Left dark introduction panel */
+  #page-about > section:first-of-type > div:first-child > div:first-child {
+    padding: 3.5rem 1.4rem 2.5rem !important;
+    min-width: 0 !important;
+  }
+
+  #page-about > section:first-of-type h1 {
+    font-size: clamp(2.3rem, 9vw, 3.2rem) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  /* Statistics */
+  #page-about > section:first-of-type > div:first-child > div:first-child > div > div:last-child {
+    gap: 0 !important;
+  }
+
+  #page-about > section:first-of-type > div:first-child > div:first-child > div > div:last-child > div {
+    padding-left: .6rem !important;
+    padding-right: .6rem !important;
+    min-width: 0 !important;
+  }
+
+  /* Right credentials panel */
+  #page-about > section:first-of-type > div:first-child > div:last-child {
+    padding: 2rem 1.25rem 2.5rem !important;
+    gap: .85rem !important;
+    border-left: none !important;
+    border-top: 1px solid var(--border) !important;
+    min-width: 0 !important;
+  }
+
+  /* Individual credential cards */
+  #page-about > section:first-of-type > div:first-child > div:last-child > div {
+    padding: 1.1rem 1.15rem !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    gap: .75rem !important;
+    transform: none !important;
+  }
+
+  /* Credential headings */
+  #page-about > section:first-of-type > div:first-child > div:last-child > div > div > div:first-child {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Credential descriptions */
+  #page-about > section:first-of-type > div:first-child > div:last-child > div > div > div:last-child {
+    font-size: 11px !important;
+    line-height: 1.65 !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Smaller phones */
+@media (max-width: 380px) {
+  #page-about > section:first-of-type > div:first-child > div:first-child {
+    padding-left: 1.1rem !important;
+    padding-right: 1.1rem !important;
+  }
+
+  #page-about > section:first-of-type > div:first-child > div:last-child {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+}
