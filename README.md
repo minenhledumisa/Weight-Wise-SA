@@ -1,4 +1,4 @@
-# 🏥 Dr. M Phiri Weight Loss & Wellness Platform
+# 🏥 Weight Wise SA & Wellness Platform
 
 A fully responsive, production-ready web application engineered for private medical clinics and wellness centres to manage patient intake, program distributions, and appointment bookings.
 
