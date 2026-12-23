@@ -117,6 +117,13 @@ nav{
 .nav-cta:hover{background:var(--forest-mid);transform:translateY(-1px);box-shadow:0 4px 16px rgba(27,67,50,.32);}
 .mob-btn{display:none;background:none;border:none;cursor:pointer;color:var(--charcoal);font-size:22px;padding:4px;margin-left:4px;}
 
+@media(min-width:1025px){
+  nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);}
+  .nav-logo{margin-right:0;}
+  .nav-links{flex:none;justify-content:center;}
+  .nav-right{justify-self:end;margin-left:0;}
+}
+
 /* ══════════════════════════════════════
    HOME HERO
 ══════════════════════════════════════ */
